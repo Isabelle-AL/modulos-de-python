@@ -1,0 +1,17 @@
+[project]
+name = "the-codex"
+version = "1.0.0"
+description = "The Codex - Exercise 0"
+authors = []
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "pandas",
+    "numpy"
+]
+
+[tool.poetry]
+package-mode = false
+
+[build-system]
+requires = ["poetry-core>=2.0.0"]
+build-backend = "poetry.core.masonry.api"
