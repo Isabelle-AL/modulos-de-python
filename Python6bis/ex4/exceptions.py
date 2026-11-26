@@ -1,0 +1,2 @@
+class InvalidCreatureError(Exception):
+    pass
