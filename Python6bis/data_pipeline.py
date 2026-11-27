@@ -70,10 +70,15 @@ if __name__ == "__main__":
 
     stream = DataStream()
 
+    print("=== Code Nexus - Data Pipeline ===")
+    print("Initialize Data Stream...")
+    stream.print_processors_stats()
+
     numeric = NumericProcessor()
     text = TextProcessor()
     log = LogProcessor()
 
+    print("Registering Processors")
     stream.register_processor(numeric)
     stream.register_processor(text)
     stream.register_processor(log)
@@ -95,16 +100,35 @@ if __name__ == "__main__":
         ["Hi", "five"]
     ]
 
+    print(f"Send first batch of data on stream: {batch}")
     stream.process_stream(batch)
-
-    print("\n--- CSV EXPORT ---")
-    stream.output_pipeline(3, CSVExportPlugin())
-
-    print("\n--- REMAINING DATA ---")
     stream.print_processors_stats()
 
-    print("\n--- JSON EXPORT ---")
-    stream.output_pipeline(5, JSONExportPlugin())
+    print("Send 3 processed data from each processor to a CSV plugin:")
+    stream.output_pipeline(3, CSVExportPlugin())
+    stream.print_processors_stats()
 
-    print("\n--- FINAL STATS ---")
+    batch2 = [
+        21,
+        ["I love AI", "LLMs are wonderful", "Stay healthy"],
+        [
+            {
+                "log_level": "ERROR",
+                "log_message": "500 server crash"
+            },
+            {
+                "log_level": "NOTICE",
+                "log_message": "Certificate expires in 10 days"
+            }
+        ],
+        [32, 42, 64, 84, 128, 168],
+        "World hello"
+    ]
+
+    print(f"Send another batch of data: {batch2}")
+    stream.process_stream(batch2)
+    stream.print_processors_stats()
+
+    print("Send 5 processed data from each processor to a JSON plugin:")
+    stream.output_pipeline(5, JSONExportPlugin())
     stream.print_processors_stats()

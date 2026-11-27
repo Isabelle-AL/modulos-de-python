@@ -1,5 +1,6 @@
 from ex3 import TransformCreatureFactory
 
+
 def test_transform(creature) -> None:
     print(creature.describe())
     print(creature.attack())

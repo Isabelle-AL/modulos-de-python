@@ -113,53 +113,71 @@ class LogProcessor(DataProcessor):
 
 
 if __name__ == "__main__":
-    processor = NumericProcessor()
+    print("=== Code Nexus - Data Processor ===")
 
-    processor.ingest([10, 20, 30])
+    # Numeric Processor
+    numeric = NumericProcessor()
 
-    print(processor.data)
-    print(processor.output())
-    print(processor.output())
-    print(processor.data)
+    print("\nTesting Numeric Processor...")
+    print(f"Trying to validate input '42': "
+          f"{numeric.validate(42)}")
+    print(f"Trying to validate input 'Hello': "
+          f"{numeric.validate('Hello')}")
 
-    print("\nTesting individual number:")
-    processor.ingest(42)
-    print(processor.data)
+    print("Test invalid ingestion of string 'foo' "
+          "without prior validation:")
 
-    print("\nTesting invalid data:")
     try:
-        processor.ingest("hello")
-    except ValueError as e:
-        print(e)
+        numeric.ingest("foo")
+    except ValueError as error:
+        print(f"Got exception: {error}")
 
-    print("\nTesting Text Processor:")
+    numbers = [1, 2, 3, 4, 5]
+    print(f"Processing data: {numbers}")
+    numeric.ingest(numbers)
 
-    text_processor = TextProcessor()
+    print("Extracting 3 values...")
+    for _ in range(3):
+        index, value = numeric.output()
+        print(f"Numeric value {index}: {value}")
 
-    text_processor.ingest(["Hello", "Nexus", "World"])
+    # Text Processor
+    text = TextProcessor()
 
-    print(text_processor.data)
-    print(text_processor.output())
-    print(text_processor.output())
-    print(text_processor.data)
+    print("\nTesting Text Processor...")
+    print(f"Trying to validate input '42': "
+          f"{text.validate(42)}")
 
-    print("\nTesting Log Processor:")
+    words = ["Hello", "Nexus", "World"]
+    print(f"Processing data: {words}")
+    text.ingest(words)
 
-    log_processor = LogProcessor()
+    print("Extracting 1 value...")
+    index, value = text.output()
+    print(f"Text value {index}: {value}")
 
-    logs = [
+    # Log Processor
+    logs = LogProcessor()
+
+    print("\nTesting Log Processor...")
+    print(f"Trying to validate input 'Hello': "
+          f"{logs.validate('Hello')}")
+
+    log_entries = [
         {
             "log_level": "NOTICE",
             "log_message": "Connection to server"
         },
         {
             "log_level": "ERROR",
-            "log_message": "Unauthorized access"
+            "log_message": "Unauthorized access!!"
         }
     ]
 
-    log_processor.ingest(logs)
+    print(f"Processing data: {log_entries}")
+    logs.ingest(log_entries)
 
-    print(log_processor.data)
-    print(log_processor.output())
-    print(log_processor.output())
+    print("Extracting 2 values...")
+    for _ in range(2):
+        index, value = logs.output()
+        print(f"Log entry {index}: {value}")

@@ -1,5 +1,6 @@
 from ex3 import FlameFactory, TransformCreatureFactory, CreatureFactory
 
+
 def test_factory(factory: CreatureFactory) -> None:
     base = factory.create_base()
     evolved = factory.create_evolved()
@@ -11,9 +12,10 @@ def test_factory(factory: CreatureFactory) -> None:
     print(evolved.describe())
     print(evolved.attack())
 
+
 def test_battle(
     factory1: CreatureFactory,
-    factory2 = CreatureFactory
+    factory2: CreatureFactory
 ) -> None:
     creature1 = factory1.create_base()
     creature2 = factory2.create_base()
