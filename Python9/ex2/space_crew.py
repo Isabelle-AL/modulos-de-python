@@ -32,35 +32,34 @@ class SpaceMission(BaseModel):
     mission_status: str = "planned"
     budget_millions: float = Field(ge=1.0, le=10000.0)
 
-
     @model_validator(mode="after")
-    def validate_mission(self):
+    def validate_mission(self) -> "SpaceMission":
         if not self.mission_id.startswith("M"):
             raise ValueError("Mission ID must start with M")
-        
+
         has_leader = False
 
         for member in self.crew:
             if member.rank == Rank.COMMANDER or member.rank == Rank.CAPTAIN:
                 has_leader = True
-        
+
         if not has_leader:
             raise ValueError(
                 "Mission must have at least one Commander or Captain"
             )
-        
+
         if self.duration_days > 365:
             experienced_count = 0
 
             for member in self.crew:
                 if member.years_experience >= 5:
                     experienced_count += 1
-            
+
             if experienced_count / len(self.crew) < 0.5:
                 raise ValueError(
                     "Long missions require at least 50% experienced crew"
                 )
-        
+
         for member in self.crew:
             if not member.is_active:
                 raise ValueError("All crew members must be active")
@@ -104,4 +103,47 @@ mission = SpaceMission(
     launch_date=datetime(2024, 6, 1, 10, 0),
     duration_days=900,
     crew=crew,
+    budget_millions=2500.0
 )
+
+print("\n=== SPACE MISSION ===")
+print(f"Mission: {mission.mission_name}")
+print(f"ID: {mission.mission_id}")
+print(f"Destination: {mission.destination}")
+print(f"Duration: {mission.duration_days} days")
+print(f"Budget: ${mission.budget_millions}M")
+print(f"Crew size: {len(mission.crew)}")
+
+print("\n=== CREW MEMBERS ===")
+
+for member in mission.crew:
+    print(
+        f"{member.name} ({member.rank.value}) - "
+        f"{member.specialization}"
+    )
+
+print("\n=== INVALID MISSION ===")
+
+try:
+    invalid_mission = SpaceMission(
+        mission_id="M2025_MARS",
+        mission_name="Mars Exploration",
+        destination="Mars",
+        launch_date=datetime(2025, 6, 1, 10, 0),
+        duration_days=200,
+        crew=[
+            CrewMember(
+                member_id="CM004",
+                name="Peter Parker",
+                rank=Rank.OFFICER,
+                age=30,
+                specialization="Science",
+                years_experience=4
+            )
+        ],
+        budget_millions=1000.0
+    )
+except ValidationError as e:
+    print("Expected validation error:")
+    for error in e.errors():
+        print(error["msg"])

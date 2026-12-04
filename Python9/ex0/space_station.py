@@ -23,6 +23,11 @@ def main():
         last_maintenance=datetime(2026, 11, 20)
     )
 
+    if station.is_operational:
+        operational = "Operational"
+    else:
+        operational = "Not Operational"
+
     print(f"""
 SPACE STATION DATA
 ========================
@@ -32,7 +37,7 @@ Crew: {station.crew_size}
 Power: {station.power_level}%
 Oxygen: {station.oxygen_level}%
 Maintenance: {station.last_maintenance}
-Status: {station.is_operational}
+Status: {operational}
 Notes: {station.notes}
 ========================
 """)
@@ -53,7 +58,7 @@ Notes: {station.notes}
 
     except ValidationError as e:
         print("Expected validation error:")
-        print(e)
+        print(e.errors()[0]["msg"])
 
 
 if __name__ == "__main__":
